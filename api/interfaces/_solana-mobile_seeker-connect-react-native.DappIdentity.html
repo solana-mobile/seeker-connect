@@ -12,11 +12,12 @@
 <li><a href="" aria-current="page">DappIdentity</a></li></ul>
 <h1>Interface DappIdentity</h1></div>
 <section class="tsd-panel tsd-comment">
-<div class="tsd-comment tsd-typography"><p>How the dapp identifies itself in the wallet's consent UI.</p>
+<div class="tsd-comment tsd-typography"><p>How the dapp identifies itself to the wallet during authorization
+(the MWA <code>authorize</code> request's identity, shown in the wallet's consent UI).</p>
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">DappIdentity</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#icon">icon</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#name">name</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#uri">uri</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/react-native/src/index.ts#L10">js/packages/react-native/src/index.ts:10</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/core/dist/index.d.ts#L31">js/packages/core/dist/index.d.ts:31</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -34,22 +35,24 @@
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="icon"><code class="tsd-tag">Optional</code><span>icon</span><a href="#icon" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">icon</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div>
-<div class="tsd-comment tsd-typography"><p>Icon path, relative to <code>uri</code>.</p>
+<div class="tsd-comment tsd-typography"><p>Icon path, relative to <a href="#uri" class="tsd-kind-property">DappIdentity.uri</a>.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/react-native/src/index.ts#L15">js/packages/react-native/src/index.ts:15</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/core/dist/index.d.ts#L37">js/packages/core/dist/index.d.ts:37</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="name"><span>name</span><a href="#name" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-signature"><span class="tsd-kind-property">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
+<div class="tsd-signature"><span class="tsd-kind-property">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-comment tsd-typography"><p>Human-readable dapp name.</p>
+</div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/react-native/src/index.ts#L11">js/packages/react-native/src/index.ts:11</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/core/dist/index.d.ts#L33">js/packages/core/dist/index.d.ts:33</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="uri"><span>uri</span><a href="#uri" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">uri</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
-<div class="tsd-comment tsd-typography"><p>Absolute URI of the dapp.</p>
+<div class="tsd-comment tsd-typography"><p>The dapp's web origin; wallets use it to verify and display the requester.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/react-native/src/index.ts#L13">js/packages/react-native/src/index.ts:13</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/core/dist/index.d.ts#L35">js/packages/core/dist/index.d.ts:35</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

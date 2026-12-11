@@ -11,7 +11,7 @@
 <li><a href="../modules/_solana-mobile_seeker-connect-web.html">@solana-mobile/seeker-connect-web</a></li>
 <li><a href="" aria-current="page">SeekerConnectErrorCode</a></li></ul>
 <h1>Variable SeekerConnectErrorCode<code class="tsd-tag">Const</code></h1></div>
-<div class="tsd-signature"><span class="tsd-kind-variable">SeekerConnectErrorCode</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span><br/>    <span class="tsd-kind-property">associationFailed</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;association-failed&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">authorizationDeclined</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;authorization-declined&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">cancelled</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;cancelled&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">requestDeclined</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;request-declined&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">sessionClosed</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;session-closed&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">walletError</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;wallet-error&quot;</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol"> = ...</span></div>
+<div class="tsd-signature"><span class="tsd-kind-variable">SeekerConnectErrorCode</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span><br/>    <span class="tsd-kind-property">associationFailed</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;association-failed&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">authorizationDeclined</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;authorization-declined&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">cancelled</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;cancelled&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">invalidArgument</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;invalid-argument&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">noActivity</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;no-activity&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">notConfigured</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;not-configured&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">noWalletFound</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;no-wallet-found&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">requestDeclined</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;request-declined&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">sessionClosed</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;session-closed&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">walletError</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;wallet-error&quot;</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol"> = ...</span></div>
 <div class="tsd-comment tsd-typography"><p>Every code a <a href="../classes/_solana-mobile_seeker-connect-web.SeekerConnectError.html" class="tsd-kind-class">SeekerConnectError</a> may carry.</p>
 </div>
 <div class="tsd-type-declaration">
@@ -30,6 +30,22 @@
 <div class="tsd-comment tsd-typography"><p>The user cancelled the interaction from Seeker Connect UI.</p>
 </div></li>
 <li class="tsd-parameter">
+<h5 id="invalidargument"><code class="tsd-tag">Readonly</code><span class="tsd-kind-property">invalidArgument</span><span class="tsd-signature-symbol">: </span><span class="tsd-signature-type">&quot;invalid-argument&quot;</span></h5>
+<div class="tsd-comment tsd-typography"><p>The caller passed an argument the SDK rejects before reaching the wallet.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5 id="noactivity"><code class="tsd-tag">Readonly</code><span class="tsd-kind-property">noActivity</span><span class="tsd-signature-symbol">: </span><span class="tsd-signature-type">&quot;no-activity&quot;</span></h5>
+<div class="tsd-comment tsd-typography"><p>No foreground activity was available to launch the wallet from.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5 id="notconfigured"><code class="tsd-tag">Readonly</code><span class="tsd-kind-property">notConfigured</span><span class="tsd-signature-symbol">: </span><span class="tsd-signature-type">&quot;not-configured&quot;</span></h5>
+<div class="tsd-comment tsd-typography"><p>The SDK was used before it was configured, or its native module is not linked.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5 id="nowalletfound"><code class="tsd-tag">Readonly</code><span class="tsd-kind-property">noWalletFound</span><span class="tsd-signature-symbol">: </span><span class="tsd-signature-type">&quot;no-wallet-found&quot;</span></h5>
+<div class="tsd-comment tsd-typography"><p>No wallet that can handle the connection is installed.</p>
+</div></li>
+<li class="tsd-parameter">
 <h5 id="requestdeclined"><code class="tsd-tag">Readonly</code><span class="tsd-kind-property">requestDeclined</span><span class="tsd-signature-symbol">: </span><span class="tsd-signature-type">&quot;request-declined&quot;</span></h5>
 <div class="tsd-comment tsd-typography"><p>The wallet declined to sign or submit (MWA <code>ERROR_NOT_SIGNED</code>/<code>ERROR_NOT_SUBMITTED</code>).</p>
 </div></li>
@@ -42,8 +58,8 @@
 <div class="tsd-comment tsd-typography"><p>Any other wallet-reported error.</p>
 </div></li></ul></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/core/src/index.ts#L291">js/packages/core/src/index.ts:291</a></li>
-<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/core/src/index.ts#L307">js/packages/core/src/index.ts:307</a></li></ul></aside></div>
+<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/core/src/index.ts#L295">js/packages/core/src/index.ts:295</a></li>
+<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/core/src/index.ts#L319">js/packages/core/src/index.ts:319</a></li></ul></aside></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

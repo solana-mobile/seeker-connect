@@ -11,9 +11,12 @@
 <li><a href="../modules/_solana-mobile_seeker-connect-react-native.html">@solana-mobile/seeker-connect-react-native</a></li>
 <li><a href="" aria-current="page">SeekerSignAndSendOptions</a></li></ul>
 <h1>Interface SeekerSignAndSendOptions</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>Options for <code>sign_and_send_transactions</code>, decoded field-for-field.</p>
+</div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">SeekerSignAndSendOptions</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#commitment">commitment</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#maxretries">maxRetries</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#mincontextslot">minContextSlot</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#skippreflight">skipPreflight</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#waitforcommitmenttosendnexttransaction">waitForCommitmentToSendNextTransaction</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/react-native/src/index.ts#L78">js/packages/react-native/src/index.ts:78</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/core/dist/index.d.ts#L159">js/packages/core/dist/index.d.ts:159</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -32,29 +35,39 @@
 <section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="commitment"><code class="tsd-tag">Optional</code><span>commitment</span><a href="#commitment" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-signature"><span class="tsd-kind-property">commitment</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
+<div class="tsd-signature"><span class="tsd-kind-property">commitment</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-comment tsd-typography"><p>Commitment level the wallet waits for when confirming the send, e.g. <code>confirmed</code>.</p>
+</div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/react-native/src/index.ts#L80">js/packages/react-native/src/index.ts:80</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/core/dist/index.d.ts#L163">js/packages/core/dist/index.d.ts:163</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="maxretries"><code class="tsd-tag">Optional</code><span>max<wbr/>Retries</span><a href="#maxretries" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-signature"><span class="tsd-kind-property">maxRetries</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
+<div class="tsd-signature"><span class="tsd-kind-property">maxRetries</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-comment tsd-typography"><p>How many times the wallet's RPC retries sending before giving up.</p>
+</div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/react-native/src/index.ts#L82">js/packages/react-native/src/index.ts:82</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/core/dist/index.d.ts#L167">js/packages/core/dist/index.d.ts:167</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="mincontextslot"><code class="tsd-tag">Optional</code><span>min<wbr/>Context<wbr/>Slot</span><a href="#mincontextslot" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-signature"><span class="tsd-kind-property">minContextSlot</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
+<div class="tsd-signature"><span class="tsd-kind-property">minContextSlot</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-comment tsd-typography"><p>Minimum slot the wallet's RPC must have reached before it simulates and sends.</p>
+</div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/react-native/src/index.ts#L79">js/packages/react-native/src/index.ts:79</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/core/dist/index.d.ts#L161">js/packages/core/dist/index.d.ts:161</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="skippreflight"><code class="tsd-tag">Optional</code><span>skip<wbr/>Preflight</span><a href="#skippreflight" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-signature"><span class="tsd-kind-property">skipPreflight</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div><aside class="tsd-sources">
+<div class="tsd-signature"><span class="tsd-kind-property">skipPreflight</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-comment tsd-typography"><p>Skips the wallet's preflight simulation.</p>
+</div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/react-native/src/index.ts#L81">js/packages/react-native/src/index.ts:81</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/core/dist/index.d.ts#L165">js/packages/core/dist/index.d.ts:165</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="waitforcommitmenttosendnexttransaction"><code class="tsd-tag">Optional</code><span>wait<wbr/>For<wbr/>Commitment<wbr/>To<wbr/>Send<wbr/>Next<wbr/>Transaction</span><a href="#waitforcommitmenttosendnexttransaction" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-signature"><span class="tsd-kind-property">waitForCommitmentToSendNextTransaction</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div><aside class="tsd-sources">
+<div class="tsd-signature"><span class="tsd-kind-property">waitForCommitmentToSendNextTransaction</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-comment tsd-typography"><p>Sends payloads one at a time, waiting for <code>commitment</code> on each before sending the next.</p>
+</div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/react-native/src/index.ts#L83">js/packages/react-native/src/index.ts:83</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/solana-mobile/seeker-connect/blob/main/js/packages/core/dist/index.d.ts#L169">js/packages/core/dist/index.d.ts:169</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
