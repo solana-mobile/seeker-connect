@@ -1,5 +1,12 @@
 # @solana-mobile/seeker-connect-ui
 
+## 0.3.0
+
+### Patch Changes
+
+- Updated dependencies [7881c76]
+    - @solana-mobile/seeker-connect-core@0.3.0
+
 ## 0.2.0
 
 ### Patch Changes
