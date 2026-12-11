@@ -38,6 +38,9 @@
 	"scripts": {
 		"build": "tsc -p tsconfig.json"
 	},
+	"dependencies": {
+		"@solana-mobile/seeker-connect-core": "workspace:*"
+	},
 	"peerDependencies": {
 		"react": "*",
 		"react-native": ">=0.81"
