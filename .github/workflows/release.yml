@@ -50,6 +50,42 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Read Android SDK version
+        id: android-version
+        run: |
+          V=$(jq -r .version packages/react-native/package.json)
+          URL="https://repo1.maven.org/maven2/com/solanamobile/seeker-connect/$V/seeker-connect-$V.pom"
+          if [ "$(curl -s -I -o /dev/null -w '%{http_code}' "$URL")" = 200 ]; then published=true; else published=false; fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "published=$published" >> "$GITHUB_OUTPUT"
+
+      - name: Publish Android SDK to Maven Central
+        if: steps.android-version.outputs.published != 'true'
+        working-directory: android
+        env:
+          ORG_GRADLE_PROJECT_signingKey: ${{ secrets.MAVEN_CENTRAL_PUBLISHING_PRIVATE_KEY }}
+          ORG_GRADLE_PROJECT_signingPassword: ${{ secrets.MAVEN_CENTRAL_PUBLISHING_PRIVATE_KEY_PASSWORD }}
+          ORG_GRADLE_PROJECT_sonatypeUsername: ${{ secrets.MAVEN_CENTRAL_PUBLISHING_USERNAME }}
+          ORG_GRADLE_PROJECT_sonatypePassword: ${{ secrets.MAVEN_CENTRAL_PUBLISHING_PASSWORD }}
+          VERSION: ${{ steps.android-version.outputs.version }}
+        run: ./gradlew publishToSonatype closeAndReleaseSonatypeStagingRepository -P version="$VERSION" --console=plain
+
+      - name: Wait for Maven Central to sync (can take 30+ minutes)
+        if: steps.android-version.outputs.published != 'true'
+        env:
+          VERSION: ${{ steps.android-version.outputs.version }}
+        run: |
+          base=https://repo1.maven.org/maven2/com/solanamobile
+          for _ in $(seq 120); do
+            if curl -sf -I -o /dev/null "$base/seeker-connect/$VERSION/seeker-connect-$VERSION.pom" &&
+               curl -sf -I -o /dev/null "$base/seeker-connect-compose/$VERSION/seeker-connect-compose-$VERSION.pom"; then
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error::seeker-connect $VERSION did not appear on Maven Central within 60 minutes"
+          exit 1
+
       - name: Publish to npm
         run: pnpm publish-packages
         env:
