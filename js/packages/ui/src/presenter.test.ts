@@ -107,10 +107,15 @@ describe('error dialog', () => {
 	});
 
 	it('covers every surfaced error code with distinct copy', async () => {
-		const surfacedCodes = Object.values(SeekerConnectErrorCode).filter(
-			// Cancellation is user-initiated and never surfaces a dialog.
-			(code) => code !== SeekerConnectErrorCode.cancelled,
-		);
+		// Cancellation is user-initiated and never surfaces a dialog; the rest are raised only by the native SDKs.
+		const unsurfacedCodes: string[] = [
+			SeekerConnectErrorCode.cancelled,
+			SeekerConnectErrorCode.invalidArgument,
+			SeekerConnectErrorCode.noActivity,
+			SeekerConnectErrorCode.noWalletFound,
+			SeekerConnectErrorCode.notConfigured,
+		];
+		const surfacedCodes = Object.values(SeekerConnectErrorCode).filter((code) => !unsurfacedCodes.includes(code));
 		const titles = new Set<string>();
 		for (const code of surfacedCodes) {
 			const dialog = showError(code);

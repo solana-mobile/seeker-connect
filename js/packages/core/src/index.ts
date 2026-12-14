@@ -18,7 +18,7 @@
 /** A Solana chain identifier, e.g. `solana:mainnet`. */
 export type SeekerChain = `solana:${string}`;
 
-/** The chain requested at authorization when {@link SeekerConnectConfig.chain} is unset. */
+/** The chain requested at authorization when {@link SeekerConnectBaseConfig.chain} is unset. */
 export const DEFAULT_SEEKER_CHAIN: SeekerChain = 'solana:mainnet';
 
 /**
@@ -41,12 +41,10 @@ export interface DappIdentity {
 	icon?: string;
 }
 
-/** Configuration accepted by every Seeker Connect entry point. */
-export interface SeekerConnectConfig {
+/** Configuration shared by every Seeker Connect target, including those that bring their own transport. */
+export interface SeekerConnectBaseConfig {
 	/** How the dapp presents itself in the wallet's consent UI. */
 	identity: DappIdentity;
-	/** Domain of the Nostr relay that carries the MWA session traffic. */
-	relayDomain: string;
 	/** Chain requested at authorization. Defaults to {@link DEFAULT_SEEKER_CHAIN}. */
 	chain?: SeekerChain;
 	/**
@@ -63,6 +61,12 @@ export interface SeekerConnectConfig {
 	 * interaction itself.
 	 */
 	associationTimeoutMs?: number;
+}
+
+/** Configuration accepted by every Seeker Connect entry point that carries the session over a relay. */
+export interface SeekerConnectConfig extends SeekerConnectBaseConfig {
+	/** Domain of the Nostr relay that carries the MWA session traffic. */
+	relayDomain: string;
 }
 
 /** An account the wallet authorized for this dapp. */
@@ -293,12 +297,20 @@ export const SeekerConnectErrorCode = {
 	associationFailed: 'association-failed',
 	/** The user declined authorization (MWA `ERROR_AUTHORIZATION_FAILED`). */
 	authorizationDeclined: 'authorization-declined',
+	/** The user cancelled the interaction from Seeker Connect UI. */
+	cancelled: 'cancelled',
+	/** The caller passed an argument the SDK rejects before reaching the wallet. */
+	invalidArgument: 'invalid-argument',
+	/** No foreground activity was available to launch the wallet from. */
+	noActivity: 'no-activity',
+	/** No wallet that can handle the connection is installed. */
+	noWalletFound: 'no-wallet-found',
+	/** The SDK was used before it was configured, or its native module is not linked. */
+	notConfigured: 'not-configured',
 	/** The wallet declined to sign or submit (MWA `ERROR_NOT_SIGNED`/`ERROR_NOT_SUBMITTED`). */
 	requestDeclined: 'request-declined',
 	/** The session ended before the interaction completed. */
 	sessionClosed: 'session-closed',
-	/** The user cancelled the interaction from Seeker Connect UI. */
-	cancelled: 'cancelled',
 	/** Any other wallet-reported error. */
 	walletError: 'wallet-error',
 } as const;

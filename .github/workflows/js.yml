@@ -50,3 +50,9 @@ jobs:
       - name: '[js] Test'
         working-directory: 'js/'
         run: pnpm test
+
+      - name: '[js] Publish previews to pkg.pr.new'
+        if: ${{ !github.event.repository.fork && github.event_name != 'release' }}
+        working-directory: 'js/'
+        # previews depend on the latest released Android SDK, not the local main-SNAPSHOT; the package is left out when none is released
+        run: node ./scripts/android-sdk-version.mjs canary && pnpm dlx pkg-pr-new@0.0.95 publish --pnpm './packages/*'

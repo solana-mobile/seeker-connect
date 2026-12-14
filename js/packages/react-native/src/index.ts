@@ -5,83 +5,29 @@
  */
 import { NativeModules, requireNativeComponent } from 'react-native';
 import type { HostComponent, NativeSyntheticEvent, ViewProps } from 'react-native';
+import { SeekerConnectError, SeekerConnectErrorCode } from '@solana-mobile/seeker-connect-core';
+import type {
+	SeekerConnectBaseConfig,
+	SeekerSignAndSendOptions,
+	SeekerSignInPayload,
+	SeekerSignInResult,
+	StoredAuthorization,
+} from '@solana-mobile/seeker-connect-core';
 
-/** How the dapp identifies itself in the wallet's consent UI. */
-export interface DappIdentity {
-	name: string;
-	/** Absolute URI of the dapp. */
-	uri: string;
-	/** Icon path, relative to `uri`. */
-	icon?: string;
-}
-
-export interface SeekerConnectConfig {
-	identity: DappIdentity;
-	/** Chain requested at authorization; defaults to `solana:mainnet`. */
-	chain?: string;
-	/** Wallet base URI targeted before a wallet has been learned; defaults to `https://connect.solanamobile.com`. */
-	firstConnectWalletBaseUri?: string;
-	/** How long association may take before `association-failed`; defaults to 30 000 ms. */
-	associationTimeoutMs?: number;
-}
+export { SeekerConnectError, SeekerConnectErrorCode };
+export type {
+	DappIdentity,
+	SeekerAccount,
+	SeekerConnectBaseConfig as SeekerConnectConfig,
+	SeekerSignAndSendOptions,
+	SeekerSignInPayload,
+	SeekerSignInResult,
+	SeekerWalletCapabilities,
+	StoredAuthorization,
+} from '@solana-mobile/seeker-connect-core';
 
 /** Which wallet a connection would reach on this device. */
 export type WalletAvailability = 'certified' | 'other' | 'none';
-
-export interface SeekerAccount {
-	/** Base58 address. */
-	address: string;
-	publicKey: Uint8Array;
-	label?: string;
-}
-
-export interface SeekerWalletCapabilities {
-	maxMessagesPerRequest?: number;
-	maxTransactionsPerRequest?: number;
-	supportedTransactionVersions: (string | number)[];
-	features: string[];
-	supportsSignAndSendTransactions: boolean;
-}
-
-/** The held authorization; holding one is what makes the dapp "connected". */
-export interface StoredAuthorization {
-	accounts: SeekerAccount[];
-	authToken: string;
-	walletUriBase?: string;
-	chain: string;
-	capabilities: SeekerWalletCapabilities;
-}
-
-/** Sign-In-With-Solana input; `domain` defaults to the host of the dapp's identity URI. */
-export interface SeekerSignInPayload {
-	domain?: string;
-	address?: string;
-	statement?: string;
-	uri?: string;
-	version?: string;
-	chainId?: string;
-	nonce?: string;
-	issuedAt?: string;
-	expirationTime?: string;
-	notBefore?: string;
-	requestId?: string;
-	resources?: string[];
-}
-
-export interface SeekerSignInResult {
-	address: string;
-	publicKey: Uint8Array;
-	signedMessage: Uint8Array;
-	signature: Uint8Array;
-}
-
-export interface SeekerSignAndSendOptions {
-	minContextSlot?: number;
-	commitment?: string;
-	skipPreflight?: boolean;
-	maxRetries?: number;
-	waitForCommitmentToSendNextTransaction?: boolean;
-}
 
 /** One request of a multi-request {@link SeekerConnect.transact}. */
 export type SeekerRequest =
@@ -89,41 +35,18 @@ export type SeekerRequest =
 	| { method: 'signTransactions'; payloads: Uint8Array[] }
 	| { method: 'signAndSendTransactions'; payloads: Uint8Array[]; options?: SeekerSignAndSendOptions };
 
-export type SeekerConnectErrorCode =
-	| 'no-wallet-found'
-	| 'association-failed'
-	| 'authorization-declined'
-	| 'request-declined'
-	| 'session-closed'
-	| 'cancelled'
-	| 'wallet-error'
-	| 'not-configured'
-	| 'no-activity'
-	| 'invalid-argument';
-
 const ERROR_CODES: Record<string, SeekerConnectErrorCode> = {
-	NO_WALLET_FOUND: 'no-wallet-found',
-	ASSOCIATION_FAILED: 'association-failed',
-	AUTHORIZATION_DECLINED: 'authorization-declined',
-	REQUEST_DECLINED: 'request-declined',
-	SESSION_CLOSED: 'session-closed',
-	CANCELLED: 'cancelled',
-	WALLET_ERROR: 'wallet-error',
-	NOT_CONFIGURED: 'not-configured',
-	NO_ACTIVITY: 'no-activity',
-	INVALID_ARGUMENT: 'invalid-argument',
+	ASSOCIATION_FAILED: SeekerConnectErrorCode.associationFailed,
+	AUTHORIZATION_DECLINED: SeekerConnectErrorCode.authorizationDeclined,
+	CANCELLED: SeekerConnectErrorCode.cancelled,
+	INVALID_ARGUMENT: SeekerConnectErrorCode.invalidArgument,
+	NO_ACTIVITY: SeekerConnectErrorCode.noActivity,
+	NO_WALLET_FOUND: SeekerConnectErrorCode.noWalletFound,
+	NOT_CONFIGURED: SeekerConnectErrorCode.notConfigured,
+	REQUEST_DECLINED: SeekerConnectErrorCode.requestDeclined,
+	SESSION_CLOSED: SeekerConnectErrorCode.sessionClosed,
+	WALLET_ERROR: SeekerConnectErrorCode.walletError,
 };
-
-/** The only error the SDK rejects with; `code` says what failed. */
-export class SeekerConnectError extends Error {
-	readonly code: SeekerConnectErrorCode;
-
-	constructor(code: SeekerConnectErrorCode, message: string, options?: { cause?: unknown }) {
-		super(message, options);
-		this.name = 'SeekerConnectError';
-		this.code = code;
-	}
-}
 
 interface NativeAuthorization extends Omit<StoredAuthorization, 'accounts' | 'walletUriBase'> {
 	accounts: { address: string; publicKey: string; label?: string | null }[];
@@ -138,7 +61,7 @@ interface NativeSignInResult {
 }
 
 interface NativeSeekerConnect {
-	configure(config: SeekerConnectConfig): Promise<null>;
+	configure(config: SeekerConnectBaseConfig): Promise<null>;
 	walletAvailability(): Promise<'CERTIFIED' | 'OTHER' | 'NONE'>;
 	restore(): Promise<NativeAuthorization | null>;
 	connect(): Promise<NativeAuthorization>;
@@ -207,7 +130,7 @@ function nativeRequest(request: SeekerRequest): unknown {
  * activity.
  */
 export const SeekerConnect = {
-	configure: (config: SeekerConnectConfig): Promise<void> =>
+	configure: (config: SeekerConnectBaseConfig): Promise<void> =>
 		bridge(async (native) => {
 			await native.configure(config);
 		}),

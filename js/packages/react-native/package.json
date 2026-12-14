@@ -1,6 +1,6 @@
 {
 	"name": "@solana-mobile/seeker-connect-react-native",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"description": "React Native SDK for Seeker Connect: a native module over the Android Seeker Connect SDK.",
 	"keywords": [
 		"solana",
@@ -37,6 +37,9 @@
 	},
 	"scripts": {
 		"build": "tsc -p tsconfig.json"
+	},
+	"dependencies": {
+		"@solana-mobile/seeker-connect-core": "workspace:*"
 	},
 	"peerDependencies": {
 		"react": "*",
