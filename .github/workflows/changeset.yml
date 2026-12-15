@@ -88,7 +88,7 @@ jobs:
             exit 0
           fi
 
-          printf 'Merging this publishes to the npm latest tag:\n\n%s\nMerge it with a merge commit, not squash or rebase.\n' "$unpublished" > "$RUNNER_TEMP/promotion.md"
+          printf 'Merging this publishes to Maven Central and the npm latest tag, then creates the GitHub release:\n\n%s\nMerge it with a merge commit, not squash or rebase.\n' "$unpublished" > "$RUNNER_TEMP/promotion.md"
           number=$(gh pr list --base production --head main --state open --json number --jq '.[0].number // empty')
           if [ -n "$number" ]; then
             gh pr edit "$number" --body-file "$RUNNER_TEMP/promotion.md"
