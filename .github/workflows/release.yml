@@ -48,6 +48,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           V=$(jq -r .version packages/react-native/package.json)
+          mismatched=$(jq -r --arg v "$V" 'select(.private != true and .version != $v) | "\(.name)@\(.version)"' packages/*/package.json | tr '\n' ' ')
+          if [ -n "$mismatched" ]; then echo "::error::Maven and npm versions must match $V; mismatched: $mismatched"; exit 1; fi
           code=$(curl -s -I -o /dev/null -w '%{http_code}' "https://repo1.maven.org/maven2/com/solanamobile/seeker-connect/$V/seeker-connect-$V.pom")
           case "$code" in 200) published=true ;; 404) published=false ;; *) echo "::error::Maven Central lookup returned HTTP $code"; exit 1 ;; esac
           pkgs=$(jq -r 'select(.private != true) | "\(.name)@\(.version)"' packages/*/package.json)
