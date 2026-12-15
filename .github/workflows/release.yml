@@ -1,14 +1,14 @@
 name: Release
 
 on:
-  release:
-    types: [ published ]
+  push:
+    branches: [ production ]
 
 permissions: {}
 
 jobs:
   release:
-    if: ${{ !github.event.repository.fork && startsWith(github.event.release.tag_name, 'v') }}
+    if: ${{ !github.event.repository.fork }}
     runs-on: ubuntu-latest
     environment: Production
     concurrency:
@@ -41,34 +41,55 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Check the release tag
+      - name: Find unpublished versions
         id: android-version
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
+          GH_REPO: ${{ github.repository }}
         run: |
           V=$(jq -r .version packages/react-native/package.json)
-          if [ "$TAG" != "v$V" ]; then echo "::error::tag $TAG does not match package version $V"; exit 1; fi
-          status=$(gh api "repos/$GITHUB_REPOSITORY/compare/production...$GITHUB_SHA" --jq .status)
-          case "$status" in identical|behind) ;; *) echo "::error::$TAG is not on the production branch ($status)"; exit 1 ;; esac
+          mismatched=$(jq -r --arg v "$V" 'select(.private != true and .version != $v) | "\(.name)@\(.version)"' packages/*/package.json | tr '\n' ' ')
+          if [ -n "$mismatched" ]; then echo "::error::Maven and npm versions must match $V; mismatched: $mismatched"; exit 1; fi
           code=$(curl -s -I -o /dev/null -w '%{http_code}' "https://repo1.maven.org/maven2/com/solanamobile/seeker-connect/$V/seeker-connect-$V.pom")
           case "$code" in 200) published=true ;; 404) published=false ;; *) echo "::error::Maven Central lookup returned HTTP $code"; exit 1 ;; esac
-          echo "version=$V" >> "$GITHUB_OUTPUT"
-          echo "published=$published" >> "$GITHUB_OUTPUT"
+          pkgs=$(jq -r 'select(.private != true) | "\(.name)@\(.version)"' packages/*/package.json)
+          npm_published=true
+          while read -r pkg; do
+            out=$(npm view "$pkg" version 2>&1) && continue
+            if ! grep -q E404 <<< "$out"; then
+              echo "::error::npm view $pkg failed: $out"
+              exit 1
+            fi
+            npm_published=false
+          done <<< "$pkgs"
+          if gh release view "v$V" >/dev/null 2>&1; then release_exists=true; else release_exists=false; fi
+          if [ "$published" = true ] && [ "$npm_published" = true ] && [ "$release_exists" = true ]; then
+            release=false
+            echo "::notice::v$V is fully released; nothing to do"
+          else
+            release=true
+          fi
+          {
+            echo "version=$V"
+            echo "published=$published"
+            echo "release=$release"
+          } >> "$GITHUB_OUTPUT"
 
       # AGP's bundled Dokka crashes on the runner's default JDK 25 version string
       - name: set up JDK
+        if: steps.android-version.outputs.release == 'true'
         uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
         with:
           java-version: '17'
           distribution: 'temurin'
 
       - name: Check Android SDK (tests, coverage gates, lint)
+        if: steps.android-version.outputs.release == 'true'
         working-directory: android
         run: ./gradlew check --console=plain
 
       - name: Publish Android SDK to Maven Central
-        if: steps.android-version.outputs.published != 'true'
+        if: steps.android-version.outputs.release == 'true' && steps.android-version.outputs.published != 'true'
         working-directory: android
         env:
           ORG_GRADLE_PROJECT_signingKey: ${{ secrets.MAVEN_CENTRAL_PUBLISHING_PRIVATE_KEY }}
@@ -79,6 +100,7 @@ jobs:
         run: ./gradlew publishToSonatype closeAndReleaseSonatypeStagingRepository -P version="$VERSION" --console=plain
 
       - name: Wait for Maven Central to sync (can take 30+ minutes)
+        if: steps.android-version.outputs.release == 'true'
         env:
           VERSION: ${{ steps.android-version.outputs.version }}
         run: |
@@ -94,6 +116,7 @@ jobs:
           exit 1
 
       - name: Publish to npm
+        if: steps.android-version.outputs.release == 'true'
         run: pnpm publish-packages
         env:
           # changeset publish creates annotated tags, which need a committer identity
@@ -102,6 +125,7 @@ jobs:
 
       - name: Generate GitHub App token
         id: app-token
+        if: steps.android-version.outputs.release == 'true'
         uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
         with:
           app-id: ${{ secrets.PR_BOT_APP_ID }}
@@ -109,12 +133,19 @@ jobs:
           permission-contents: write
 
       - name: Create GitHub releases
+        if: steps.android-version.outputs.release == 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ steps.android-version.outputs.version }}
         run: |
           for dir in packages/*/; do
             tag=$(jq -r '"\(.name)@\(.version)"' "${dir}package.json")
             [ -n "$(git tag --points-at HEAD --list "$tag")" ] || continue
             awk -v v="${tag##*@}" '/^## /{p=($2==v);next} p' "${dir}CHANGELOG.md" > "$RUNNER_TEMP/notes.md"
-            gh release create "$tag" --target "$GITHUB_SHA" --notes-file "$RUNNER_TEMP/notes.md"
+            gh release create "$tag" --target "$GITHUB_SHA" --notes-file "$RUNNER_TEMP/notes.md" --latest=false
           done
+          if ! gh release view "v$VERSION" >/dev/null 2>&1; then
+            prev=$(gh release list --exclude-drafts --exclude-pre-releases --limit 100 --json tagName --jq '[.[].tagName | select(test("^v[0-9]"))][0] // empty')
+            gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes ${prev:+--notes-start-tag "$prev"} --latest
+          fi
